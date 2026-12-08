@@ -28,6 +28,7 @@ CREATE TABLE seller_orders (
     buyer_id VARCHAR(100) NOT NULL,
     buyer_address VARCHAR(500) NOT NULL,
     status VARCHAR(30) NOT NULL,
+    total_value DECIMAL(12, 2) NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL,
     CONSTRAINT fk_order_seller FOREIGN KEY (seller_id) REFERENCES users(id)
 );
@@ -41,7 +42,9 @@ CREATE TABLE questions (
     product_id BIGINT,
     body VARCHAR(1000) NOT NULL,
     state VARCHAR(20) NOT NULL,
+    priority VARCHAR(20) NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    resolved_at TIMESTAMP WITH TIME ZONE,
     CONSTRAINT fk_question_order FOREIGN KEY (order_id) REFERENCES seller_orders(id),
     CONSTRAINT fk_question_product FOREIGN KEY (product_id) REFERENCES products(id)
 );

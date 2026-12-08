@@ -1,6 +1,7 @@
 package com.hackerrank.challenge.adapters.persistence.entity;
 
 import com.hackerrank.challenge.domain.model.QuestionState;
+import com.hackerrank.challenge.domain.model.QuestionPriority;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -34,8 +35,14 @@ public class QuestionEntity {
   @Column(nullable = false, length = 20)
   private QuestionState state;
 
+  @Enumerated(EnumType.STRING)
+  @Column(nullable = false, length = 20)
+  private QuestionPriority priority;
+
   @Column(name = "created_at", nullable = false)
   private Instant createdAt;
+  @Column(name = "resolved_at")
+  private Instant resolvedAt;
 
   public Long getId() {
     return id;
@@ -61,8 +68,16 @@ public class QuestionEntity {
     return state;
   }
 
+  public QuestionPriority getPriority() {
+    return priority;
+  }
+
   public Instant getCreatedAt() {
     return createdAt;
+  }
+
+  public Instant getResolvedAt() {
+    return resolvedAt;
   }
 
   public void setId(Long id) {
@@ -89,7 +104,15 @@ public class QuestionEntity {
     this.state = state;
   }
 
+  public void setPriority(QuestionPriority priority) {
+    this.priority = priority;
+  }
+
   public void setCreatedAt(Instant createdAt) {
     this.createdAt = createdAt;
+  }
+
+  public void setResolvedAt(Instant resolvedAt) {
+    this.resolvedAt = resolvedAt;
   }
 }

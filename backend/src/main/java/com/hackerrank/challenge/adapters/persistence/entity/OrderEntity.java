@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "seller_orders")
@@ -28,6 +29,8 @@ public class OrderEntity {
   private OrderStatus status;
   @Column(name = "created_at", nullable = false)
   private Instant createdAt;
+  @Column(name = "total_value", nullable = false)
+  private BigDecimal totalValue;
 
   public Long getId() {
     return id;
@@ -53,6 +56,10 @@ public class OrderEntity {
     return createdAt;
   }
 
+  public BigDecimal getTotalValue() {
+    return totalValue;
+  }
+
   public void setId(Long id) {
     this.id = id;
   }
@@ -75,5 +82,9 @@ public class OrderEntity {
 
   public void setCreatedAt(Instant createdAt) {
     this.createdAt = createdAt;
+  }
+
+  public void setTotalValue(BigDecimal totalValue) {
+    this.totalValue = totalValue;
   }
 }

@@ -5,6 +5,9 @@ import com.hackerrank.challenge.adapters.persistence.repository.SpringDataQuesti
 import com.hackerrank.challenge.application.event.QuestionStateChangedEvent;
 import com.hackerrank.challenge.adapters.security.CurrentUser;
 import com.hackerrank.challenge.domain.model.QuestionState;
+import com.hackerrank.challenge.domain.model.QuestionPriority;
+import com.hackerrank.challenge.domain.port.out.PriorityNotificationPort;
+import com.hackerrank.challenge.adapters.persistence.repository.SpringDataOrderRepository;
 import java.time.Instant;
 import java.util.List;
 import org.springframework.context.ApplicationEventPublisher;
@@ -15,10 +18,35 @@ import org.springframework.transaction.annotation.Transactional;
 public class QuestionService {
   private final SpringDataQuestionRepository questionRepository;
   private final ApplicationEventPublisher eventPublisher;
+  private final SpringDataOrderRepository orderRepository;
+  private final QuestionPriorityClassifier priorityClassifier;
+  private final PriorityNotificationPort notificationPort;
 
-  public QuestionService(SpringDataQuestionRepository questionRepository, ApplicationEventPublisher eventPublisher) {
+  public QuestionService(SpringDataQuestionRepository questionRepository, ApplicationEventPublisher eventPublisher,
+      SpringDataOrderRepository orderRepository, QuestionPriorityClassifier priorityClassifier,
+      PriorityNotificationPort notificationPort) {
     this.questionRepository = questionRepository;
     this.eventPublisher = eventPublisher;
+    this.orderRepository = orderRepository;
+    this.priorityClassifier = priorityClassifier;
+    this.notificationPort = notificationPort;
+  }
+
+  @Transactional
+  public QuestionEntity create(Long orderId, Long productId, String body) {
+    var order = orderRepository.findById(orderId).orElseThrow(() -> new OrderNotFoundException(orderId));
+    QuestionEntity question = new QuestionEntity();
+    question.setSellerId(order.getSellerId());
+    question.setOrderId(orderId);
+    question.setProductId(productId);
+    question.setBody(body);
+    question.setState(QuestionState.OPEN);
+    question.setCreatedAt(Instant.now());
+    question.setPriority(priorityClassifier.classify(body));
+    QuestionEntity saved = questionRepository.save(question);
+    if (saved.getPriority() != QuestionPriority.NORMAL)
+      notificationPort.notifyPriorityQuestion(saved);
+    return saved;
   }
 
   public List<QuestionEntity> findBySeller(CurrentUser user, Long sellerId) {
@@ -32,6 +60,7 @@ public class QuestionService {
         .orElseThrow(() -> new QuestionNotFoundException(questionId));
     requireSellerOwnership(user, question.getSellerId());
     question.setState(state);
+    question.setResolvedAt(state == QuestionState.RESOLVED ? Instant.now() : null);
     QuestionEntity updated = questionRepository.save(question);
     eventPublisher.publishEvent(new QuestionStateChangedEvent(
         updated.getId(), updated.getSellerId(), updated.getState(), Instant.now()));
@@ -50,5 +79,11 @@ public class QuestionService {
   }
 
   public static class SellerAccessDeniedException extends RuntimeException {
+  }
+
+  public static class OrderNotFoundException extends RuntimeException {
+    public OrderNotFoundException(Long id) {
+      super("Order " + id + " was not found");
+    }
   }
 }
