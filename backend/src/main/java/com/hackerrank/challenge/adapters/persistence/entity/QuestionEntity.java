@@ -24,6 +24,9 @@ public class QuestionEntity {
   @Column(name = "order_id", nullable = false)
   private Long orderId;
 
+  @Column(name = "product_id")
+  private Long productId;
+
   @Column(nullable = false, length = 1000)
   private String body;
 
@@ -44,6 +47,10 @@ public class QuestionEntity {
 
   public Long getOrderId() {
     return orderId;
+  }
+
+  public Long getProductId() {
+    return productId;
   }
 
   public String getBody() {
@@ -68,6 +75,10 @@ public class QuestionEntity {
 
   public void setOrderId(Long orderId) {
     this.orderId = orderId;
+  }
+
+  public void setProductId(Long productId) {
+    this.productId = productId;
   }
 
   public void setBody(String body) {
