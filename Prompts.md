@@ -22,22 +22,8 @@
 
   Create an endpoint for OpsLeadership users to list all orders with questions in state "open", the result also will return the name of Seller who owns those orders. To that endpoint add path paramameters, each of them will return oreders in different orders as per: order value, time waiting, product category, keywords.
 
-
-
-
-
   Refactor the Frontend project since it is writed on JavaScript Vanilla, change to typeScript due NextJS supports the project on that language.
-
-
-
-
-
-
-
-  
-
-
 
   Lets to create 4 users in DB to be used on H2 in dev profile; 1 OpsLeadership user and 3 Seller users, set names as Seller1, Seller2, Seller3 and OpsLeadershipAdmin, create the passwors like Colombia123 for all in DB. Create the log in endpoint to authenticate the users in the BackEnd and create the page for authenticate in the Front end, set it as the main page in the UI and set the security validation in FrontEnd so each page will be accessed only by the correct rol, so the current dashboard is only accesible for Seller users. Then, create the other page for OpsLeadership users.
   
-
+  In FrontEnd create a Dashboard to print graphs for the information taken from the controllers for OpsLeadership: the list of sellers and health and the list of orders with questions in state "open". Remember that acces is blocked by OauthTokens and only OpsLeadership are able to see it.

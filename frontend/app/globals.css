@@ -100,6 +100,42 @@ h2 {
   margin-bottom: 24px;
 }
 
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-panel .panel-heading {
+  min-height: 92px;
+}
+
+.chart {
+  padding: 18px 12px 8px;
+}
+
+.queue-chart {
+  border-bottom: 1px solid var(--line);
+}
+
+.chart-tooltip {
+  display: grid;
+  gap: 5px;
+  min-width: 130px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 10px 24px #24407318;
+  font-size: 12px;
+}
+
+.chart-tooltip span {
+  font-weight: 700;
+}
+
 .metric,
 .panel {
   background: var(--card);
@@ -326,6 +362,10 @@ button:disabled {
   }
 
   .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-grid {
     grid-template-columns: 1fr;
   }
 
