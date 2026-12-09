@@ -1,33 +1,99 @@
-# Backend
+# Marketplace Backend
 
-Spring Boot 3 / Java 17 service using a hexagonal structure. The first completed module is the product-catalog persistence adapter: domain model and port, JPA persistence adapter, relational SQL schema, and development seed data.
+Spring Boot 3.2 / Java 17 service for the seller and operations dashboards. It uses H2 development seed data, JWT bearer authentication, Redis Pub/Sub for question updates, and a hexagonal-style product persistence adapter.
 
-## Run locally
+## Prerequisites
 
-From this directory, run `gradle bootRun`. The default `dev` profile starts an H2 in-memory database and loads the catalog seed data. The service listens on port 8080 and the H2 console is available at `/h2-console`.
+- Java 17
+- Gradle 8+ available on `PATH`
+- Redis 7+ for local real-time question updates, or Docker with Docker Compose
 
-## Test
+## Run locally without Docker
 
-Run `gradle test` from this directory.
+1. Start Redis in a separate terminal:
 
-## Authentication and orders
+	```bash
+	redis-server --port 6379
+	```
 
-Request a bearer access token with `POST /api/auth/token` and a JSON body containing `username` and `password`. The development users are `Seller1`, `Seller2`, `Seller3` (Seller role), and `OpsLeadershipAdmin` (Ops Leadership role); each uses password `Colombia123`.
+	On Debian/Ubuntu, install it first with `sudo apt-get install redis-server`. Verify it with `redis-cli ping`; it should return `PONG`.
 
-Use the returned token in the `Authorization: Bearer <token>` header for `GET /api/seller/orders`. Seller tokens can only read their own orders. Optional query parameters are `status` (`ACCEPTED`, `IN_PREPARATION`, `SHIPPED`, or `DELIVERED`), `createdOn` (`YYYY-MM-DD`), and `buyerId`.
+2. In this directory, start the API with Redis subscription enabled:
 
-## Questions, metrics, and Ops
+	```bash
+	REDIS_HOST=localhost REDIS_PORT=6379 REDIS_SUBSCRIPTION_ENABLED=true gradle bootRun
+	```
 
-Buyers can submit an unauthenticated question with `POST /api/orders/{orderId}/questions`. Send a JSON body with `body` and optional `productId`. The service stores it as `OPEN`, assigns `NORMAL`, `HIGH_PRIORITY`, or `CRITICAL` priority from an explainable keyword policy, and logs a notification through the replaceable notification port for the latter two priorities.
+3. The API is available at `http://localhost:8080`. The H2 console is at `http://localhost:8080/h2-console` using JDBC URL `jdbc:h2:mem:challengedb`, user `sa`, and an empty password.
 
-Seller tokens can use `GET /api/seller/metrics` for the complete summary or individual metric paths: `orders-per-status`, `top-selling-products`, `average-response-time`, `revenue-trend`, and `unresolved-questions` below `/api/seller/metrics/`.
-
-Ops Leadership tokens can use `GET /api/ops/sellers/health` and `GET /api/ops/open-questions?sort=timeWaiting|orderValue|category|keywords`.
+For backend work that does not require Redis subscriptions, run `gradle bootRun`. Redis subscription is disabled by default in that mode.
 
 ## Run with Docker
 
-Build with `docker build -t challenge-backend .`, then run `docker run --rm -p 8080:8080 challenge-backend`.
+From the repository root, start the backend and Redis together:
 
-## Run with Redis
+```bash
+docker compose up --build
+```
 
-From the repository root, run `docker compose up --build`. This starts Redis and the backend with Redis Pub/Sub enabled. Question state changes are committed first, then published to the `question-state-updates` channel and streamed by the BFF endpoint at `/api/bff/question-events`.
+The service listens on port 8080; Redis listens on port 6379. Stop the stack with `docker compose down`. Add `-v` to also remove the persistent Redis volume:
+
+```bash
+docker compose down -v
+```
+
+To build only the backend image from this directory:
+
+```bash
+docker build -t challenge-backend .
+docker run --rm -p 8080:8080 challenge-backend
+```
+
+The standalone image does not start Redis. Prefer Docker Compose for real-time question events.
+
+## Test and package
+
+```bash
+gradle test
+gradle bootJar
+```
+
+The generated executable JAR is written below `build/libs/`.
+
+## Development accounts
+
+The `dev` profile loads H2 seed data on every service start.
+
+| Username | Password | Role |
+| --- | --- | --- |
+| Seller1 | Colombia123 | `SELLER` |
+| Seller2 | Colombia123 | `SELLER` |
+| Seller3 | Colombia123 | `SELLER` |
+| OpsLeadershipAdmin | Colombia123 | `OPS_LEADERSHIP` |
+
+## Authentication
+
+Request a JWT bearer token:
+
+```bash
+curl -X POST http://localhost:8080/api/auth/token \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"Seller1","password":"Colombia123"}'
+```
+
+For protected endpoints, pass the returned `accessToken` as `Authorization: Bearer <token>`. JWT expiration defaults to 3600 seconds and can be changed with `JWT_EXPIRATION_SECONDS`. Set `JWT_SECRET` outside development.
+
+## API overview
+
+| Audience | Endpoint | Description |
+| --- | --- | --- |
+| Public buyer | `POST /api/orders/{orderId}/questions` | Create an order question. |
+| Seller | `GET /api/seller/orders` | Read owned orders; optional `status`, `createdOn`, `buyerId`. |
+| Seller | `GET /api/bff/sellers/{sellerId}/questions` | Read owned questions. |
+| Seller | `PATCH /api/questions/{questionId}/state` | Set `OPEN`, `RESOLVED`, or `BLOCKED`. |
+| Seller | `GET /api/seller/metrics/*` | Read order status, products, response-time, revenue, and backlog metrics. |
+| Ops | `GET /api/ops/sellers/health` | Read each seller health score. |
+| Ops | `GET /api/ops/open-questions?sort=...` | Read all open questions. |
+| Seller | `GET /api/bff/question-events` | Authenticated SSE question-update stream. |
+
+Question updates persist within the transaction and publish after commit to Redis channel `question-state-updates`. More implementation details are in [../docs/architecture.md](../docs/architecture.md) and [../docs/api-reference.md](../docs/api-reference.md).
