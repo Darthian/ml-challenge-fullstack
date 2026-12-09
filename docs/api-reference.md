@@ -19,6 +19,7 @@ Base URL: `http://localhost:8080`. Send `Authorization: Bearer <accessToken>` fo
 | Method | Path | Notes |
 | --- | --- | --- |
 | GET | `/api/seller/orders` | Optional query: `status`, `createdOn` (`YYYY-MM-DD`), `buyerId`. |
+| POST | `/api/seller/orders` | Creates an order owned by the authenticated seller. |
 | GET | `/api/bff/sellers/{sellerId}/questions` | Caller must own `sellerId`. |
 | PATCH | `/api/questions/{questionId}/state` | Body: `{ "state": "OPEN|RESOLVED|BLOCKED" }`. |
 | GET | `/api/bff/question-events` | Seller-only SSE stream. |
@@ -35,3 +36,7 @@ Base URL: `http://localhost:8080`. Send `Authorization: Bearer <accessToken>` fo
 | --- | --- | --- |
 | GET | `/api/ops/sellers/health` | Ops Leadership only. |
 | GET | `/api/ops/open-questions` | Ops Leadership only; `sort` is `timeWaiting`, `orderValue`, `category`, or `keywords`. |
+
+## Manual testing
+
+Use the repeatable examples in [manual-testing.md](manual-testing.md) to create orders and questions, then observe dashboard changes.

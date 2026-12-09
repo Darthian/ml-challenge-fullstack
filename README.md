@@ -32,5 +32,6 @@ The [docs/](docs/) directory is intentionally split into small, retrieval-friend
 - [docs/api-reference.md](docs/api-reference.md): REST endpoint reference and authorization.
 - [docs/frontend.md](docs/frontend.md): frontend routes, dashboards, and API integration.
 - [docs/development.md](docs/development.md): local workflows, configuration, testing, and troubleshooting.
+- [docs/manual-testing.md](docs/manual-testing.md): curl scenarios for orders and buyer questions.
 
 When onboarding an AI assistant, retrieve the relevant document first and use source code as the authority for behavior not yet documented.

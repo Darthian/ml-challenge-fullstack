@@ -4,6 +4,7 @@ import com.hackerrank.challenge.adapters.persistence.entity.OrderEntity;
 import com.hackerrank.challenge.adapters.persistence.repository.SpringDataOrderRepository;
 import com.hackerrank.challenge.adapters.security.CurrentUser;
 import com.hackerrank.challenge.domain.model.OrderStatus;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -37,6 +38,21 @@ public class OrderService {
     }
     return orderRepository.findAll(specification, org.springframework.data.domain.Sort.by(
         org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+  }
+
+  public OrderEntity createForSeller(CurrentUser user, String buyerId, String buyerAddress, OrderStatus status,
+      BigDecimal totalValue) {
+    if (user.role() != com.hackerrank.challenge.domain.model.UserRole.SELLER) {
+      throw new SellerAccessDeniedException();
+    }
+    OrderEntity order = new OrderEntity();
+    order.setSellerId(user.id());
+    order.setBuyerId(buyerId);
+    order.setBuyerAddress(buyerAddress);
+    order.setStatus(status);
+    order.setTotalValue(totalValue);
+    order.setCreatedAt(Instant.now());
+    return orderRepository.save(order);
   }
 
   public static class SellerAccessDeniedException extends RuntimeException {

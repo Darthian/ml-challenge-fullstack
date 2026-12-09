@@ -31,3 +31,5 @@
   In FrontEnd, in the dashboard for Sellers add graphs for Seller controller information about its sells, with the pathparams for: Orders per status, top-selling products, average response time on buyer questions, revenue trend, unresolved-question.
 
   Ar aa README.md file for each, Backend and FrontEnd with all the commands and steps to run each project. Keep in mind that backend needs to run the redis server, add the steps to run those with and without Docker. Also create a document structure in root folder in md format files so it works as a RAG to feed AI assistants to onboard people into the project.
+
+  Within the documentation add Curls functions to call the BUyer controller to create questions, add curls to call the orders created, and curls to create new orders, this is to test the system and changes over questions and see changes over Dashboards. Update documets with this Curls. Creat 5 curls for each controller.

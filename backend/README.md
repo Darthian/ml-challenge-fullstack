@@ -97,3 +97,5 @@ For protected endpoints, pass the returned `accessToken` as `Authorization: Bear
 | Seller | `GET /api/bff/question-events` | Authenticated SSE question-update stream. |
 
 Question updates persist within the transaction and publish after commit to Redis channel `question-state-updates`. More implementation details are in [../docs/architecture.md](../docs/architecture.md) and [../docs/api-reference.md](../docs/api-reference.md).
+
+For five ready-to-run curl examples for buyer questions, seller order listing, and seller order creation, see [../docs/manual-testing.md](../docs/manual-testing.md).
