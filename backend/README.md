@@ -12,7 +12,7 @@ Run `gradle test` from this directory.
 
 ## Authentication and orders
 
-Request a bearer access token with `POST /api/auth/token` and a JSON body containing `username` and `password`. The development users are `seller.one`, `seller.two`, and `ops.lead`; each uses password `password`.
+Request a bearer access token with `POST /api/auth/token` and a JSON body containing `username` and `password`. The development users are `Seller1`, `Seller2`, `Seller3` (Seller role), and `OpsLeadershipAdmin` (Ops Leadership role); each uses password `Colombia123`.
 
 Use the returned token in the `Authorization: Bearer <token>` header for `GET /api/seller/orders`. Seller tokens can only read their own orders. Optional query parameters are `status` (`ACCEPTED`, `IN_PREPARATION`, `SHIPPED`, or `DELIVERED`), `createdOn` (`YYYY-MM-DD`), and `buyerId`.
 

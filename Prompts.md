@@ -39,5 +39,6 @@
 
 
 
+  Lets to create 4 users in DB to be used on H2 in dev profile; 1 OpsLeadership user and 3 Seller users, set names as Seller1, Seller2, Seller3 and OpsLeadershipAdmin, create the passwors like Colombia123 for all in DB. Create the log in endpoint to authenticate the users in the BackEnd and create the page for authenticate in the Front end, set it as the main page in the UI and set the security validation in FrontEnd so each page will be accessed only by the correct rol, so the current dashboard is only accesible for Seller users. Then, create the other page for OpsLeadership users.
   
 

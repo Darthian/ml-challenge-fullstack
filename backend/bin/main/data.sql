@@ -8,15 +8,17 @@ INSERT INTO products (seller_id, name, category, price, stock, image_url) VALUES
     (3, 'Ceramic Mug Set', 'Home', 24.99, 90, 'https://example-bucket.s3.amazonaws.com/products/mugs.jpg');
 
 INSERT INTO users (id, username, password_hash, role) VALUES
-    (1, 'seller.one', '$2a$10$3KcM5dxJ3fu398pBWxuSs.ruKDleG5nfnOWgFw2TfzgfZWJPWIjtC', 'SELLER'),
-    (2, 'seller.two', '$2a$10$3KcM5dxJ3fu398pBWxuSs.ruKDleG5nfnOWgFw2TfzgfZWJPWIjtC', 'SELLER'),
-    (3, 'ops.lead', '$2a$10$3KcM5dxJ3fu398pBWxuSs.ruKDleG5nfnOWgFw2TfzgfZWJPWIjtC', 'OPS_LEADERSHIP');
+    (1, 'Seller1', '$2a$10$qy2uq2Xk9zIy47Fk90Go5Oxrh8tGSg6qE9gx.KhQMNXeNmLRfJf1m', 'SELLER'),
+    (2, 'Seller2', '$2a$10$qy2uq2Xk9zIy47Fk90Go5Oxrh8tGSg6qE9gx.KhQMNXeNmLRfJf1m', 'SELLER'),
+    (3, 'Seller3', '$2a$10$qy2uq2Xk9zIy47Fk90Go5Oxrh8tGSg6qE9gx.KhQMNXeNmLRfJf1m', 'SELLER'),
+    (4, 'OpsLeadershipAdmin', '$2a$10$qy2uq2Xk9zIy47Fk90Go5Oxrh8tGSg6qE9gx.KhQMNXeNmLRfJf1m', 'OPS_LEADERSHIP');
 
 INSERT INTO seller_orders (id, seller_id, buyer_id, buyer_address, status, total_value, created_at) VALUES
     (1001, 1, 'buyer-101', '12 Market Street, Austin, TX', 'ACCEPTED', 79.99, CURRENT_TIMESTAMP),
     (1002, 1, 'buyer-102', '77 Lake Avenue, Boston, MA', 'IN_PREPARATION', 19.99, CURRENT_TIMESTAMP),
     (1003, 1, 'buyer-103', '4 Pine Road, Seattle, WA', 'SHIPPED', 34.50, CURRENT_TIMESTAMP),
-    (2001, 2, 'buyer-201', '18 King Street, Denver, CO', 'DELIVERED', 59.90, CURRENT_TIMESTAMP);
+    (2001, 2, 'buyer-201', '18 King Street, Denver, CO', 'DELIVERED', 59.90, CURRENT_TIMESTAMP),
+    (3001, 3, 'buyer-301', '90 Ocean Drive, Miami, FL', 'ACCEPTED', 24.99, CURRENT_TIMESTAMP);
 
 INSERT INTO questions (seller_id, order_id, product_id, body, state, priority, created_at) VALUES
     (1, 1001, 2, 'Can you confirm when my keyboard will ship?', 'OPEN', 'NORMAL', CURRENT_TIMESTAMP),

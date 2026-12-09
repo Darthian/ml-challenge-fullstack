@@ -8,7 +8,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 class SeedCredentialTest {
   @Test
   void developmentSeedHashMatchesDocumentedPassword() {
-    assertThat(new BCryptPasswordEncoder().matches("password",
-        "$2a$10$3KcM5dxJ3fu398pBWxuSs.ruKDleG5nfnOWgFw2TfzgfZWJPWIjtC")).isTrue();
+    assertThat(new BCryptPasswordEncoder().matches("Colombia123",
+        "$2a$10$qy2uq2Xk9zIy47Fk90Go5Oxrh8tGSg6qE9gx.KhQMNXeNmLRfJf1m")).isTrue();
   }
 }
